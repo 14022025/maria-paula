@@ -42,7 +42,7 @@
   #portada { --b: 10; }
   #saludo { --b: 8; --z: 16; margin-top: -6svh; }
   #datos { --a: 10; --b: 8; --z: 20; margin-top: -4svh; }
-  #torta { --a: 12; --z: 14; margin-top: 6svh; }
+  #torta { --z: 6; }
   .bloque { position: absolute; transform: translate(-50%, -50%); text-align: center; text-wrap: balance; }
   h1, h2 { font-weight: 500; }
   .titulo { font-size: var(--titulo); line-height: 1.12; letter-spacing: -.01em; }
@@ -68,7 +68,11 @@
   .etiqueta b { font-weight: 500; font-size: var(--titulo); line-height: 1; }
   .etiqueta .texto { font-size: 3.9cqw; line-height: 1.3; }
   .etiqueta .chico { color: var(--tinta); }
-  #datos .direccion { left: 50%; top: 90.2%; width: 76cqw; }
+  /* Apenas termina la mesa entra lo oscuro, del mismo color con que empieza la foto de la torta */
+  #datos .escena::after { content: ""; position: absolute; z-index: 0; left: 0; right: 0; top: 77%; bottom: -8%; pointer-events: none; background: linear-gradient(to bottom, rgb(8 6 4 / 0), rgb(8 6 4 / .1) 1.5svh, rgb(8 6 4 / .5) 4svh, rgb(8 6 4 / .9) 6.5svh, rgb(8 6 4) 8.5svh); }
+  #datos .escena > :not(img) { z-index: 1; }
+  #datos .direccion { left: 50%; top: 92%; width: 76cqw; color: var(--crema); }
+  #datos .enlace { color: inherit; }
 
   /* 4 · Torta */
   #torta { color: var(--crema); }
@@ -82,7 +86,7 @@
   .boton:active { transform: scale(.98); }
   .enlace { display: inline-flex; align-items: center; min-height: 44px; color: var(--vino); text-underline-offset: .25em; text-decoration-thickness: 1px; }
   :focus-visible { outline: 2px solid var(--crema); outline-offset: 4px; border-radius: 8px; }
-  #datos :focus-visible { outline-color: var(--vino); }
+  #datos :focus-visible { outline-color: var(--crema); }
 
   /* Sobre */
   #sobre { position: fixed; inset: 0; z-index: 10; background: var(--fondo); border: 0; width: 100%; cursor: pointer; touch-action: none; display: block; -webkit-tap-highlight-color: transparent; }

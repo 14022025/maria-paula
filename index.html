@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cumpleaños de María Paula</title>
+<meta name="description" content="Viernes 25 de diciembre, 6:00 p. m. · Torres de Dilugano">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cumpleaños de María Paula">
+<meta property="og:description" content="Viernes 25 de diciembre, 6:00 p. m. Toca para abrir la invitación.">
+<meta property="og:url" content="https://14022025.github.io/maria-paula/">
+<meta property="og:image" content="https://14022025.github.io/maria-paula/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3A0A16">
+<link rel="icon" href="img/tarjeta.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ancho: min(100vw, calc(100svh * 9 / 16));
+    --vino: #5E1022; --tinta: #3B1D20; --crema: #F6EEDF; --fondo: #24060D;
+    --curva: cubic-bezier(.2,.8,.2,1);
+    /* Una sola escala, en proporción a la foto */
+    --nombre: 17.5cqw; --titulo: 7.2cqw; --texto: 4.3cqw; --chico: 3.5cqw;
+  }
+  html { background: var(--fondo); }
+  body { min-height: 100svh; background: var(--fondo); color: var(--tinta); font: 500 16px/1.35 Lora, Georgia, serif; -webkit-font-smoothing: antialiased; }
+  body.cerrado, body.quieto { overflow: hidden; }
+  main { width: var(--ancho); margin: 0 auto; overflow: clip; }
+
+  .pantalla { position: relative; height: 100svh; }
+  /* La escena siempre es 9:16 completa: en celulares largos se recortan un poco los lados, nunca se deforma */
+  .escena { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 9 / 16; transform: translateX(-50%); container-type: inline-size; }
+  /* Cada foto trae --a de más arriba y --b de más abajo (en % de pantalla), y entra fundiéndose en --z sobre la anterior */
+  .escena > img { position: absolute; left: 0; top: calc(var(--a, 0) * -1%); width: 100%; height: calc((100 + var(--a, 0) + var(--b, 0)) * 1%); display: block; pointer-events: none; will-change: transform; }
+  .funde .escena > img { --m: linear-gradient(to bottom, transparent, rgb(0 0 0 / .03) calc(var(--z) * .1svh), rgb(0 0 0 / .16) calc(var(--z) * .25svh), rgb(0 0 0 / .5) calc(var(--z) * .5svh), rgb(0 0 0 / .84) calc(var(--z) * .75svh), rgb(0 0 0 / .97) calc(var(--z) * .9svh), #000 calc(var(--z) * 1svh)); -webkit-mask-image: var(--m); mask-image: var(--m); }
+  #portada { --b: 10; }
+  #saludo { --b: 8; --z: 16; margin-top: -6svh; }
+  #datos { --a: 10; --b: 8; --z: 20; margin-top: -4svh; }
+  #torta { --a: 12; --z: 14; margin-top: 6svh; }
+  .bloque { position: absolute; transform: translate(-50%, -50%); text-align: center; text-wrap: balance; }
+  h1, h2 { font-weight: 500; }
+  .titulo { font-size: var(--titulo); line-height: 1.12; letter-spacing: -.01em; }
+  .texto { font-size: var(--texto); line-height: 1.42; }
+  .chico { font-size: var(--chico); line-height: 1.3; }
+  .nombre { font: 400 var(--nombre)/1 "Monsieur La Doulaise", cursive; color: var(--vino); white-space: pre; }
+  .it { font-style: italic; }
+
+  /* 1 · Tarjeta */
+  #portada .bloque { left: 50%; top: 48%; width: 46cqw; color: var(--vino); }
+  #portada h1 { font-size: inherit; }
+  #portada h1 span { display: block; }
+  #portada .texto { white-space: pre; }
+  #portada .nombre { margin: 5.5cqw 0 4.5cqw; }
+
+  /* 2 · Marco */
+  #saludo .bloque { left: 51.5%; top: 55.5%; width: 46cqw; }
+  #saludo .titulo { color: var(--vino); margin-bottom: 3cqw; }
+
+  /* 3 · Botellas: cada etiqueta lleva un dato */
+  #datos .titulo { left: 50%; top: 14%; width: 74cqw; color: var(--vino); }
+  .etiqueta { position: absolute; top: 57.6%; height: 15.6%; width: 20.6cqw; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2cqw; text-align: center; color: var(--vino); }
+  .etiqueta b { font-weight: 500; font-size: var(--titulo); line-height: 1; }
+  .etiqueta .texto { font-size: 3.9cqw; line-height: 1.3; }
+  .etiqueta .chico { color: var(--tinta); }
+  #datos .direccion { left: 50%; top: 90.2%; width: 76cqw; }
+
+  /* 4 · Torta */
+  #torta { color: var(--crema); }
+  #torta .apagada { opacity: 0; transition: opacity 1.1s var(--curva); }
+  #torta.soplada .apagada { opacity: 1; }
+  #torta .bloque { left: 50%; top: 20%; width: 74cqw; }
+  #torta .texto { margin: 2.4cqw 0 5cqw; }
+  .velas { position: absolute; left: 6%; top: 37%; width: 88%; height: 46%; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pista-velas { position: absolute; left: 50%; top: 95%; transform: translate(-50%, -50%); font-size: var(--texto); font-style: italic; white-space: nowrap; }
+  .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 7cqw; border-radius: 999px; background: var(--crema); color: var(--vino); font-size: var(--texto); line-height: 1; text-decoration: none; white-space: nowrap; transition: transform .3s var(--curva); }
+  .boton:active { transform: scale(.98); }
+  .enlace { display: inline-flex; align-items: center; min-height: 44px; color: var(--vino); text-underline-offset: .25em; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--crema); outline-offset: 4px; border-radius: 8px; }
+  #datos :focus-visible { outline-color: var(--vino); }
+
+  /* Sobre */
+  #sobre { position: fixed; inset: 0; z-index: 10; background: var(--fondo); border: 0; width: 100%; cursor: pointer; touch-action: none; display: block; -webkit-tap-highlight-color: transparent; }
+  #sobre canvas { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: var(--ancho); height: 100svh; }
+  #sobre span { position: absolute; left: 50%; top: 87svh; transform: translateX(-50%); color: var(--crema); font: italic 500 19px/1 Lora, Georgia, serif; white-space: nowrap; transition: opacity .4s var(--curva); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }
+</style>
+</head>
+<body class="cerrado">
+<button id="sobre" aria-label="Abrir la invitación"><canvas></canvas><span>Toca para abrir</span></button>
+
+<main>
+  <section class="pantalla" id="portada"><div class="escena">
+    <img src="img/tarjeta.jpg" alt="">
+    <div class="bloque">
+      <h1><span class="texto it" data-d="invita"></span><span class="nombre" data-d="nombre"></span></h1>
+      <p class="texto" data-d="fechaLarga"></p>
+    </div>
+  </div></section>
+
+  <section class="pantalla funde" id="saludo"><div class="escena">
+    <img src="img/marco.jpg" alt="">
+    <div class="bloque">
+      <h2 class="titulo it" data-d="saludoTitulo"></h2>
+      <p class="texto" data-d="saludo"></p>
+    </div>
+  </div></section>
+
+  <section class="pantalla funde" id="datos"><div class="escena">
+    <img src="img/botellas.jpg" alt="">
+    <h2 class="bloque titulo it" data-d="datosTitulo"></h2>
+    <p class="etiqueta" style="left:23.7%"><span class="chico" data-d="diaSemana"></span><b data-d="dia"></b><span class="chico" data-d="mes"></span></p>
+    <p class="etiqueta" style="left:50.3%"><span class="chico">Hora</span><b data-d="hora"></b><span class="chico" data-d="ampm"></span></p>
+    <p class="etiqueta" style="left:76.9%"><span class="chico">Lugar</span><span class="texto" data-d="lugar"></span></p>
+    <div class="bloque direccion"><p class="texto" data-d="direccion"></p><a class="texto it enlace" id="mapa" target="_blank" rel="noopener">Cómo llegar</a></div>
+  </div></section>
+
+  <section class="pantalla funde" id="torta"><div class="escena">
+    <img src="img/torta.jpg" alt="">
+    <img class="apagada" src="img/torta-apagada.jpg" alt="">
+    <div class="bloque">
+      <h2 class="titulo it" data-d="cierreTitulo"></h2>
+      <p class="texto" data-d="cierre"></p>
+      <a class="boton" id="confirmar" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+    </div>
+    <button class="velas" aria-label="Apagar las velas"></button>
+    <p class="pista-velas" aria-live="polite">Toca las velas para apagarlas</p>
+  </div></section>
+</main>
+
+<script>
+// ───────── LO ÚNICO QUE HAY QUE CAMBIAR ─────────
+const DATOS = {
+  invita: "Te invito a celebrar\nmi cumpleaños",
+  nombre: "María\nPaula",     // \n = salto de línea
+  fechaLarga: "Viernes 25\nde diciembre",
+  saludoTitulo: "Quiero celebrarlo contigo",
+  saludo: "Una mesa larga, flores, vino y la gente que más quiero.",
+  datosTitulo: "Guarda la fecha",
+  diaSemana: "Viernes", dia: "25", mes: "diciembre",
+  hora: "6:00", ampm: "p. m.",
+  lugar: "Torres de Dilugano",
+  direccion: "Cra. 58 #79-121, Barranquilla",
+  mapa: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Torres Dilugano, Cra. 58 #79-121, Barranquilla"), // enlace de Google Maps; vacío = busca la dirección
+  cierreTitulo: "¿Me acompañas?",
+  cierre: "Cuéntame si vienes para guardarte un puesto en la mesa.",
+  whatsapp: "573244197871",             // con indicativo y sin espacios: 573001234567
+  mensaje: "¡Hola! Confirmo que voy al cumpleaños de María Paula el viernes 25 de diciembre a las 6:00 p. m.",
+};
+// ─────────────────────────────────────────────────
+const $ = (s) => document.querySelector(s);
+// Las dos últimas palabras van unidas: ninguna queda sola en la última línea
+document.querySelectorAll("[data-d]").forEach((e) => {
+  const t = DATOS[e.dataset.d]; e.textContent = !t.includes("\n") && t.split(" ").length > 3 ? t.replace(/ (\S+)$/, "\u00a0$1") : t;
+});
+$("#mapa").href = DATOS.mapa || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(DATOS.lugar + " " + DATOS.direccion);
+$("#confirmar").href = "https://wa.me/" + DATOS.whatsapp + "?text=" + encodeURIComponent(DATOS.mensaje);
+
+// Las fotos quedan listas mientras se abre el sobre: al bajar no hay nada por cargar
+document.querySelectorAll(".escena > img").forEach((i) => i.decode().catch(() => {}));
+
+// Velas: se tocan y se apagan; otro toque las enciende
+$(".velas").addEventListener("click", () => {
+  const off = $("#torta").classList.toggle("soplada");
+  $(".velas").setAttribute("aria-label", off ? "Encender las velas" : "Apagar las velas");
+  $(".pista-velas").textContent = off ? "Deseo pedido" : "Toca las velas para apagarlas";
+});
+
+// Sobre: se abre con un toque, deslizando, con la rueda o con el teclado
+(() => {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  scrollTo(0, 0);
+  const N = 96, ABRE = .86, sobre = $("#sobre"), cv = $("#sobre canvas"), pista = $("#sobre span"), ctx = cv.getContext("2d");
+  const calma = matchMedia("(prefers-reduced-motion: reduce)").matches, lim = (x) => Math.max(0, Math.min(1, x));
+  let p = 0, meta = 0, actual = -1, auto = false, listo = false, quieto = true, antes = 0, y = null, movio = false;
+  const cuadros = Array.from({ length: N }, (_, i) => {
+    const im = new Image(); im.src = "f/" + String(i + 1).padStart(3, "0") + ".jpg";
+    im.onload = () => { if (i === 0 || Math.abs(i - actual) < 3) pintar(true); }; return im;
+  });
+  function pintar(forzar) {
+    const i = Math.round(Math.min(1, p / ABRE) * (N - 1)); if (i === actual && !forzar) return;
+    let k = i; while (k > 0 && !cuadros[k].naturalWidth) k--;
+    const im = cuadros[k]; if (!im.naturalWidth) return;
+    const e = cv.height / im.naturalHeight, w = im.naturalWidth * e;
+    ctx.drawImage(im, (cv.width - w) / 2, 0, w, cv.height); actual = i;
+  }
+  function medir() { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); pintar(true); }
+  function ciclo(ts) {
+    const dt = antes ? Math.min(.1, (ts - antes) / 1000) : 1 / 60; antes = ts;
+    if (auto) meta = lim(meta + dt / (calma ? .3 : 3));          // un toque lo abre en unos 3 segundos
+    p += (meta - p) * (1 - Math.pow(.8, dt * 60)); if (Math.abs(meta - p) < .0005) p = meta;
+    pintar(); sobre.style.opacity = 1 - lim((p - ABRE) / (1 - ABRE)); pista.style.opacity = p < .02 ? 1 : 0;
+    if (p >= 1) return abrir(); requestAnimationFrame(ciclo);
+  }
+  function abrir() {
+    listo = true; scrollTo(0, 0); document.body.className = "quieto"; sobre.style.pointerEvents = "none";
+    setTimeout(() => { quieto = false; sobre.remove(); document.body.className = ""; }, 700); // el mismo gesto no baja la página
+  }
+  const mover = (d) => { if (!listo) { auto = false; meta = lim(meta + d); } };
+  addEventListener("touchmove", (e) => { if (quieto) e.preventDefault(); }, { passive: false });
+  addEventListener("wheel", (e) => { if (!quieto) return; e.preventDefault(); mover((e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY) / (innerHeight * .9)); }, { passive: false });
+  sobre.addEventListener("touchstart", (e) => { y = e.touches[0].clientY; movio = false; }, { passive: true });
+  sobre.addEventListener("touchmove", (e) => { const n = e.touches[0].clientY; if (Math.abs(y - n) > 2) movio = true; mover((y - n) / (innerHeight * .5)); y = n; }, { passive: true });
+  sobre.addEventListener("touchend", () => { if (movio && meta > .25) auto = true; });
+  sobre.addEventListener("click", () => { auto = true; });
+  addEventListener("resize", () => { if (!listo) medir(); });
+  medir(); requestAnimationFrame(ciclo);
+})();
+</script>
+</body>
+</html>
